@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Master Roadmap — From Zero to Spring Boot</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #0f1527;
+      --surface2: #161d35;
+      --border: #1e2a45;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --accent3: #10b981;
+      --accent4: #f59e0b;
+      --accent5: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --java: #f89820;
+      --spring: #6db33f;
+      --dsa: #a78bfa;
+      --sql: #38bdf8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    nav a[data-track="java"] {
+      border-left: 2px solid var(--java);
+    }
+
+    nav a[data-track="spring"] {
+      border-left: 2px solid var(--spring);
+    }
+
+    nav a[data-track="dsa"] {
+      border-left: 2px solid var(--dsa);
+    }
+
+    nav a[data-track="sql"] {
+      border-left: 2px solid var(--sql);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent3);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-dim);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .track-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+    }
+
+    .pill-java {
+      color: var(--java);
+      border-color: var(--java);
+    }
+
+    .pill-spring {
+      color: var(--spring);
+      border-color: var(--spring);
+    }
+
+    .pill-dsa {
+      color: var(--dsa);
+      border-color: var(--dsa);
+    }
+
+    .pill-sql {
+      color: var(--sql);
+      border-color: var(--sql);
+    }
+
+    .pill:hover {
+      opacity: 0.7;
+      transform: translateY(-1px);
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .pill-java .dot {
+      background: var(--java);
+    }
+
+    .pill-spring .dot {
+      background: var(--spring);
+    }
+
+    .pill-dsa .dot {
+      background: var(--dsa);
+    }
+
+    .pill-sql .dot {
+      background: var(--sql);
+    }
+
+    /* ── LAYOUT ── */
+    .content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 70px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .track-java {
+      background: rgba(248, 152, 32, 0.1);
+      border: 1px solid rgba(248, 152, 32, 0.3);
+    }
+
+    .track-spring {
+      background: rgba(109, 179, 63, 0.1);
+      border: 1px solid rgba(109, 179, 63, 0.3);
+    }
+
+    .track-dsa {
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .track-sql {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ── LESSON CARD ── */
+    .lesson {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .lesson-header {
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .lesson-header:hover {
+      background: var(--surface2);
+    }
+
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lesson-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface2);
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .lesson-title {
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .lesson-badge {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-concept {
+      background: rgba(124, 58, 237, 0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+    }
+
+    .badge-code {
+      background: rgba(0, 212, 255, 0.1);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .badge-pattern {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      transition: transform 0.2s;
+    }
+
+    .lesson.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .lesson-body {
+      display: none;
+      padding: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .lesson.open .lesson-body {
+      display: block;
+    }
+
+    .lesson-desc {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .code-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 0.3rem 0.8rem;
+      display: inline-block;
+    }
+
+    pre {
+      background: #06080f;
+      border: 1px solid var(--border);
+      border-radius: 0 6px 6px 6px;
+      padding: 1.1rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.85;
+      counter-reset: line;
+    }
+
+    .line {
+      display: flex;
+      counter-increment: line;
+    }
+
+    .line::before {
+      content: counter(line);
+      min-width: 28px;
+      margin-right: 1rem;
+      color: #2d3a55;
+      font-size: 0.7rem;
+      text-align: right;
+      padding-top: 0.02rem;
+      flex-shrink: 0;
+    }
+
+    .line-code {
+      flex: 1;
+    }
+
+    /* syntax */
+    .kw {
+      color: #c792ea;
+    }
+
+    /* keyword */
+    .ty {
+      color: #ffcb6b;
+    }
+
+    /* type */
+    .fn {
+      color: #82aaff;
+    }
+
+    /* function */
+    .st {
+      color: #c3e88d;
+    }
+
+    /* string */
+    .cm {
+      color: #546e7a;
+      font-style: italic;
+    }
+
+    /* comment */
+    .nu {
+      color: #f78c6c;
+    }
+
+    /* number */
+    .an {
+      color: #ffcb6b;
+    }
+
+    /* annotation */
+    .op {
+      color: #89ddff;
+    }
+
+    /* operator/symbol */
+
+    /* ── LINE ANNOTATION ── */
+    .annotations {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .ann-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .ann-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      min-width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ann-text {
+      color: var(--text-dim);
+    }
+
+    .ann-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── TIP BOX ── */
+    .tip {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-top: 1rem;
+    }
+
+    .tip-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    .warn {
+      background: rgba(245, 158, 11, 0.06);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    /* ── DIVIDER ── */
+    .step-divider {
+      text-align: center;
+      margin: 2.5rem 0;
+      position: relative;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .step-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .step-divider span {
+      background: var(--bg);
+      position: relative;
+      padding: 0 1rem;
+    }
+
+    /* ── PROGRESS DOTS ── */
+    .progress-bar {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: center;
+      padding: 1.5rem 0 3rem;
+    }
+
+    .prog-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all 0.3s;
+    }
+
+    .prog-dot.done {
+      background: var(--accent3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Java<span>Master</span></div>
+    <nav>
+      <a href="#java" data-track="java">☕ Java</a>
+      <a href="#spring" data-track="spring">🌱 Spring Boot</a>
+      <a href="#dsa" data-track="dsa">🔷 DSA</a>
+      <a href="#sql" data-track="sql">🗄 SQL</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-badge"><span></span> Complete Roadmap · 2026</div>
+    <h1>From <em>Zero</em> to Java<br>Backend Developer</h1>
+    <p>A complete, structured guide through Java fundamentals, Data Structures &amp; Algorithms, SQL, and Spring Boot —
+      with every single line of code explained in detail.</p>
+    <div class="track-pills">
+      <div class="pill pill-java">
+        <div class="dot"></div>☕ Java Core
+      </div>
+      <div class="pill pill-spring">
+        <div class="dot"></div>🌱 Spring Boot
+      </div>
+      <div class="pill pill-dsa">
+        <div class="dot"></div>🔷 DSA
+      </div>
+      <div class="pill pill-sql">
+        <div class="dot"></div>🗄 SQL
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ════════════════════════════════════════════════════
+     TRACK 1 — JAVA
+════════════════════════════════════════════════════ -->
+    <div class="section" id="java">
+      <div class="section-header">
+        <div class="track-icon track-java">☕</div>
+        <div>
+          <div class="section-title" style="color:var(--java)">Track 1 — Java Core</div>
+          <div class="section-sub">Syntax · OOP · Collections · Exceptions · Generics · Streams</div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.1 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.1</div>
+            <div class="lesson-title">Your First Java Program</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Every Java journey starts here. Let's understand what every single symbol means before
+            writing anything else.</p>
+          <div class="code-wrap">
+            <div class="code-label">HelloWorld.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">public</span> <span class="kw">class</span> <span class="ty">HelloWorld</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span><span class="op">(</span><span class="ty">String</span><span class="op">[]</span> args<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"Hello, World!"</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L1</div>
+              <div class="ann-text"><strong>public class HelloWorld</strong> — In Java, ALL code lives inside a class.
+                <code>public</code> means it's visible to everyone. The class name <strong>must</strong> match the file
+                name exactly (HelloWorld.java).</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L3</div>
+              <div class="ann-text"><strong>public static void main(String[] args)</strong> — This is the entry point.
+                Java looks for exactly this signature to start execution. <code>static</code> = belongs to the class,
+                not an object. <code>void</code> = returns nothing. <code>String[] args</code> = command-line arguments.
+              </div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L4</div>
+              <div class="ann-text"><strong>System.out.println(...)</strong> — <code>System</code> is a built-in class.
+                <code>out</code> is a print stream object. <code>println</code> prints text + adds a new line.
+                <code>"Hello, World!"</code> is a String literal (text in double quotes).</div>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="tip-icon">💡</div>
+            <div>Compile with <code>javac HelloWorld.java</code> → creates HelloWorld.class. Run with
+              <code>java HelloWorld</code>. The JVM executes the bytecode in the .class file.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.2 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.2</div>
+            <div class="lesson-title">Variables, Data Types &amp; Operators</div>
+            <div class="lesson-badge badge-concept">Concept</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Java is statically typed — every variable has a declared type that cannot change. There
+            are 8 primitive types and reference types (Objects).</p>
+          <div class="code-wrap">
+            <div class="code-label">DataTypes.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">public</span> <span class="kw">class</span> <span class="ty">DataTypes</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span><span class="op">(</span><span class="ty">String</span><span class="op">[]</span> args<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── Primitive types ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span>     age       <span class="op">=</span> <span class="nu">25</span><span class="op">;</span>          <span class="cm">// 32-bit whole number</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">long</span>    population <span class="op">=</span> <span class="nu">8_000_000_000L</span><span class="op">;</span> <span class="cm">// 64-bit; note the L suffix</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">double</span>  price     <span class="op">=</span> <span class="nu">9.99</span><span class="op">;</span>         <span class="cm">// 64-bit decimal</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">boolean</span> isJavaFun <span class="op">=</span> <span class="kw">true</span><span class="op">;</span>        <span class="cm">// true or false only</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">char</span>    grade     <span class="op">=</span> <span class="st">'A'</span><span class="op">;</span>          <span class="cm">// single character, single quotes</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── Reference type (Object) ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">String</span>  name      <span class="op">=</span> <span class="st">"Alice"</span><span class="op">;</span>      <span class="cm">// text, double quotes</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── Arithmetic operators ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span> sum  <span class="op">=</span> <span class="nu">10</span> <span class="op">+</span> <span class="nu">3</span><span class="op">;</span>    <span class="cm">// 13</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span> quot <span class="op">=</span> <span class="nu">10</span> <span class="op">/</span> <span class="nu">3</span><span class="op">;</span>    <span class="cm">// 3  (integer division, truncates)</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span> rem  <span class="op">=</span> <span class="nu">10</span> <span class="op">%</span> <span class="nu">3</span><span class="op">;</span>    <span class="cm">// 1  (modulo = remainder)</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── String concatenation ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"Hello, "</span> <span class="op">+</span> name <span class="op">+</span> <span class="st">"! Age: "</span> <span class="op">+</span> age<span class="op">);</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L5</div>
+              <div class="ann-text"><strong>int age = 25;</strong> — Declare type (<code>int</code>), name
+                (<code>age</code>), assign with <code>=</code>, end with <code>;</code>. Every statement in Java ends
+                with a semicolon.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L6</div>
+              <div class="ann-text"><strong>8_000_000_000L</strong> — Underscores are allowed in number literals for
+                readability. The <code>L</code> suffix tells Java this is a <code>long</code> not an <code>int</code>.
+              </div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L16</div>
+              <div class="ann-text"><strong>10 / 3 = 3</strong> — Integer division drops the decimal. To get 3.33 you'd
+                need: <code>(double)10 / 3</code> — this is called casting.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L17</div>
+              <div class="ann-text"><strong>% is modulo</strong> — Returns the remainder after division. Extremely
+                useful: <code>n % 2 == 0</code> checks if n is even.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.3 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.3</div>
+            <div class="lesson-title">Control Flow — if, for, while, switch</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Control flow determines which code runs and how many times. Master these before
+            anything else.</p>
+          <div class="code-wrap">
+            <div class="code-label">ControlFlow.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">public</span> <span class="kw">class</span> <span class="ty">ControlFlow</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span><span class="op">(</span><span class="ty">String</span><span class="op">[]</span> args<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── if / else if / else ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span> score <span class="op">=</span> <span class="nu">72</span><span class="op">;</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">if</span> <span class="op">(</span>score <span class="op">>=</span> <span class="nu">90</span><span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">            <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"A"</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        <span class="op">}</span> <span class="kw">else if</span> <span class="op">(</span>score <span class="op">>=</span> <span class="nu">70</span><span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">            <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"B"</span><span class="op">);</span>  <span class="cm">// this runs: 72 >= 70</span></div></div>
+<div class="line"><div class="line-code">        <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">            <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"C or below"</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── for loop ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="nu">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="nu">5</span><span class="op">;</span> i<span class="op">++) {</span></div></div>
+<div class="line"><div class="line-code">            <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">print</span><span class="op">(</span>i <span class="op">+</span> <span class="st">" "</span><span class="op">);</span>  <span class="cm">// prints: 0 1 2 3 4</span></div></div>
+<div class="line"><div class="line-code">        <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">        <span class="cm">// ── while loop ──</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span> n <span class="op">=</span> <span class="nu">1</span><span class="op">;</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">while</span> <span class="op">(</span>n <span class="op">&lt;=</span> <span class="nu">3</span><span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">            <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"n = "</span> <span class="op">+</span> n<span class="op">);</span></div></div>
+<div class="line"><div class="line-code">            n<span class="op">++;</span>    <span class="cm">// same as n = n + 1; MUST increment or infinite loop!</span></div></div>
+<div class="line"><div class="line-code">        <span class="op">}</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L14</div>
+              <div class="ann-text"><strong>for (int i = 0; i &lt; 5; i++)</strong> — Three parts separated by
+                <code>;</code>: (1) initializer <code>int i=0</code> runs once, (2) condition <code>i&lt;5</code>
+                checked each iteration, (3) update <code>i++</code> runs after each body execution.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L19</div>
+              <div class="ann-text"><strong>while (n &lt;= 3)</strong> — Use while when you don't know how many
+                iterations upfront. The condition is checked BEFORE each iteration. If false from the start, body never
+                runs.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L22</div>
+              <div class="ann-text"><strong>n++</strong> — Post-increment. Adds 1 to n. Without this the while loop
+                would run forever (infinite loop). Always ensure your loop has an exit condition.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.4 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.4</div>
+            <div class="lesson-title">Object-Oriented Programming — Classes &amp; Objects</div>
+            <div class="lesson-badge badge-concept">Concept</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">OOP is Java's core paradigm. A class is a blueprint; an object is an instance of that
+            blueprint. Think: Class = cookie cutter, Object = the cookie.</p>
+          <div class="code-wrap">
+            <div class="code-label">BankAccount.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">public</span> <span class="kw">class</span> <span class="ty">BankAccount</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Fields (state / attributes)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private</span> <span class="ty">String</span> owner<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private</span> <span class="kw">double</span> balance<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Constructor — called when you do: new BankAccount(...)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="fn">BankAccount</span><span class="op">(</span><span class="ty">String</span> owner<span class="op">,</span> <span class="kw">double</span> initialBalance<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">this</span><span class="op">.</span>owner   <span class="op">=</span> owner<span class="op">;</span>          <span class="cm">// 'this' refers to THIS object</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">this</span><span class="op">.</span>balance <span class="op">=</span> initialBalance<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Method — behavior</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">void</span> <span class="fn">deposit</span><span class="op">(</span><span class="kw">double</span> amount<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">if</span> <span class="op">(</span>amount <span class="op">&lt;=</span> <span class="nu">0</span><span class="op">)</span> <span class="kw">throw</span> <span class="kw">new</span> <span class="ty">IllegalArgumentException</span><span class="op">(</span><span class="st">"Amount must be positive"</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        balance <span class="op">+=</span> amount<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Getter — controlled access to private field</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">double</span> <span class="fn">getBalance</span><span class="op">() {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> balance<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Using the class</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span><span class="op">(</span><span class="ty">String</span><span class="op">[]</span> args<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">BankAccount</span> acc <span class="op">=</span> <span class="kw">new</span> <span class="ty">BankAccount</span><span class="op">(</span><span class="st">"Alice"</span><span class="op">,</span> <span class="nu">1000.0</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        acc<span class="op">.</span><span class="fn">deposit</span><span class="op">(</span><span class="nu">500.0</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>acc<span class="op">.</span><span class="fn">getBalance</span><span class="op">());</span>  <span class="cm">// 1500.0</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L4-5</div>
+              <div class="ann-text"><strong>private fields</strong> — <code>private</code> means only code inside this
+                class can access them directly. This is <strong>Encapsulation</strong> — hiding internal state from the
+                outside world.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L8</div>
+              <div class="ann-text"><strong>Constructor</strong> — Has the same name as the class, no return type. Runs
+                automatically when you use <code>new</code>. Sets up the initial state of the object.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L9</div>
+              <div class="ann-text"><strong>this.owner = owner</strong> — <code>this</code> refers to the current object
+                instance. We use it to distinguish the field <code>this.owner</code> from the parameter
+                <code>owner</code> which has the same name.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L14</div>
+              <div class="ann-text"><strong>throw new IllegalArgumentException</strong> — Validation inside methods. If
+                amount is negative or zero, we immediately stop execution and throw an error. This protects object
+                integrity.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L24</div>
+              <div class="ann-text"><strong>new BankAccount("Alice", 1000.0)</strong> — Creates a new object on the
+                heap. <code>acc</code> is a reference variable — it holds the memory address of the object, not the
+                object itself.</div>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="tip-icon">💡</div>
+            <div>The 4 pillars of OOP: <strong>Encapsulation</strong> (private fields + public methods),
+              <strong>Inheritance</strong> (extends), <strong>Polymorphism</strong> (override methods),
+              <strong>Abstraction</strong> (interfaces/abstract classes).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.5 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.5</div>
+            <div class="lesson-title">Inheritance &amp; Polymorphism</div>
+            <div class="lesson-badge badge-concept">Concept</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Inheritance lets one class reuse code from another. Polymorphism lets you treat
+            different objects the same way through a common type.</p>
+          <div class="code-wrap">
+            <div class="code-label">Inheritance.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="cm">// Parent (superclass)</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">class</span> <span class="ty">Animal</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">String</span> name<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">Animal</span><span class="op">(</span><span class="ty">String</span> name<span class="op">) {</span> <span class="kw">this</span><span class="op">.</span>name <span class="op">=</span> name<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">void</span> <span class="fn">speak</span><span class="op">() {</span> <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"..."</span><span class="op">); }</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// Child (subclass) — inherits all Animal fields/methods</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">class</span> <span class="ty">Dog</span> <span class="kw">extends</span> <span class="ty">Animal</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">Dog</span><span class="op">(</span><span class="ty">String</span> name<span class="op">) {</span> <span class="kw">super</span><span class="op">(</span>name<span class="op">); }</span>  <span class="cm">// call parent constructor</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@Override</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">void</span> <span class="fn">speak</span><span class="op">() {</span> <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>name <span class="op">+</span> <span class="st">": Woof!"</span><span class="op">); }</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="kw">class</span> <span class="ty">Cat</span> <span class="kw">extends</span> <span class="ty">Animal</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">Cat</span><span class="op">(</span><span class="ty">String</span> name<span class="op">) {</span> <span class="kw">super</span><span class="op">(</span>name<span class="op">); }</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@Override</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">void</span> <span class="fn">speak</span><span class="op">() {</span> <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>name <span class="op">+</span> <span class="st">": Meow!"</span><span class="op">); }</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// Polymorphism: loop over Animal references, call the right speak()</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">Animal</span><span class="op">[]</span> animals <span class="op">=</span> <span class="op">{</span> <span class="kw">new</span> <span class="ty">Dog</span><span class="op">(</span><span class="st">"Rex"</span><span class="op">),</span> <span class="kw">new</span> <span class="ty">Cat</span><span class="op">(</span><span class="st">"Whiskers"</span><span class="op">),</span> <span class="kw">new</span> <span class="ty">Dog</span><span class="op">(</span><span class="st">"Buddy"</span><span class="op">) };</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">for</span> <span class="op">(</span><span class="ty">Animal</span> a <span class="op">:</span> animals<span class="op">)</span> a<span class="op">.</span><span class="fn">speak</span><span class="op">();</span>    <span class="cm">// Rex: Woof! / Whiskers: Meow! / Buddy: Woof!</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L9</div>
+              <div class="ann-text"><strong>extends Animal</strong> — Dog inherits everything from Animal (fields,
+                methods). Java only allows single inheritance (one parent class), but multiple interface implementation.
+              </div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L10</div>
+              <div class="ann-text"><strong>super(name)</strong> — Calls the parent class constructor. Must be the first
+                line in the child constructor. Without it, Java inserts a no-arg super() call automatically.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L11</div>
+              <div class="ann-text"><strong>@Override</strong> — An annotation that tells Java "I'm intentionally
+                replacing the parent's speak() method". Not required, but it causes a compile error if you accidentally
+                mistype the method name.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L22</div>
+              <div class="ann-text"><strong>Animal[] animals = {new Dog(...), new Cat(...)}</strong> — This is
+                <strong>polymorphism</strong>. The array type is Animal, but each slot holds a Dog or Cat. When speak()
+                is called, Java figures out at runtime which version to call — this is called <strong>dynamic
+                  dispatch</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.6 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.6</div>
+            <div class="lesson-title">Collections — ArrayList, HashMap, Set</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Collections are resizable data containers. You'll use these every single day as a Java
+            developer.</p>
+          <div class="code-wrap">
+            <div class="code-label">Collections.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">import</span> java.util.*<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// ── ArrayList: ordered, allows duplicates ──</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">List</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">&gt;</span> fruits <span class="op">=</span> <span class="kw">new</span> <span class="ty">ArrayList</span><span class="op">&lt;&gt;();</span></div></div>
+<div class="line"><div class="line-code">fruits<span class="op">.</span><span class="fn">add</span><span class="op">(</span><span class="st">"Apple"</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">fruits<span class="op">.</span><span class="fn">add</span><span class="op">(</span><span class="st">"Banana"</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">fruits<span class="op">.</span><span class="fn">add</span><span class="op">(</span><span class="st">"Apple"</span><span class="op">);</span>   <span class="cm">// duplicates allowed</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>fruits<span class="op">.</span><span class="fn">get</span><span class="op">(</span><span class="nu">0</span><span class="op">));</span>  <span class="cm">// "Apple"</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>fruits<span class="op">.</span><span class="fn">size</span><span class="op">());</span>  <span class="cm">// 3</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// ── HashMap: key-value pairs, O(1) lookup ──</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">Map</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">,</span> <span class="ty">Integer</span><span class="op">&gt;</span> ages <span class="op">=</span> <span class="kw">new</span> <span class="ty">HashMap</span><span class="op">&lt;&gt;();</span></div></div>
+<div class="line"><div class="line-code">ages<span class="op">.</span><span class="fn">put</span><span class="op">(</span><span class="st">"Alice"</span><span class="op">,</span> <span class="nu">25</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">ages<span class="op">.</span><span class="fn">put</span><span class="op">(</span><span class="st">"Bob"</span><span class="op">,</span>   <span class="nu">30</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>ages<span class="op">.</span><span class="fn">get</span><span class="op">(</span><span class="st">"Alice"</span><span class="op">));</span>        <span class="cm">// 25</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>ages<span class="op">.</span><span class="fn">containsKey</span><span class="op">(</span><span class="st">"Bob"</span><span class="op">));</span>  <span class="cm">// true</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// ── HashSet: no duplicates, fast lookup ──</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">Set</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">&gt;</span> unique <span class="op">=</span> <span class="kw">new</span> <span class="ty">HashSet</span><span class="op">&lt;&gt;(</span>fruits<span class="op">);</span>  <span class="cm">// {Apple, Banana} — duplicate removed</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>unique<span class="op">.</span><span class="fn">contains</span><span class="op">(</span><span class="st">"Banana"</span><span class="op">));</span>  <span class="cm">// true</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// ── Enhanced for loop (for-each) ──</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">for</span> <span class="op">(</span><span class="ty">Map.Entry</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">,</span> <span class="ty">Integer</span><span class="op">&gt;</span> entry <span class="op">:</span> ages<span class="op">.</span><span class="fn">entrySet</span><span class="op">()) {</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>entry<span class="op">.</span><span class="fn">getKey</span><span class="op">()</span> <span class="op">+</span> <span class="st">" is "</span> <span class="op">+</span> entry<span class="op">.</span><span class="fn">getValue</span><span class="op">());</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L4</div>
+              <div class="ann-text"><strong>List&lt;String&gt; fruits = new ArrayList&lt;&gt;()</strong> — The diamond
+                <code>&lt;&gt;</code> (type inference) tells Java to infer the type from the left side. Always program
+                to the interface <code>List</code> on the left, not <code>ArrayList</code>.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L11</div>
+              <div class="ann-text"><strong>Map&lt;String, Integer&gt;</strong> — Generics in angle brackets specify
+                what types are stored. <code>String</code> = key type, <code>Integer</code> = value type. Note:
+                primitives (<code>int</code>) can't be used in generics — use wrapper classes (<code>Integer</code>).
+              </div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L18</div>
+              <div class="ann-text"><strong>new HashSet&lt;&gt;(fruits)</strong> — Creates a Set from the list. Sets
+                automatically remove duplicates. So "Apple, Banana, Apple" becomes "Apple, Banana".</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L21</div>
+              <div class="ann-text"><strong>entrySet()</strong> — Returns all key-value pairs as a Set of Entry objects.
+                Each Entry has getKey() and getValue(). This is the idiomatic way to iterate a Map.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 1.7 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">1.7</div>
+            <div class="lesson-title">Lambda Expressions &amp; Streams (Java 8+)</div>
+            <div class="lesson-badge badge-pattern">Pattern</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Streams let you process collections in a functional, pipeline style. They make code
+            vastly more expressive and are used everywhere in modern Java.</p>
+          <div class="code-wrap">
+            <div class="code-label">Streams.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">import</span> java.util.*<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">import</span> java.util.stream.*<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="ty">List</span><span class="op">&lt;</span><span class="ty">Integer</span><span class="op">&gt;</span> numbers <span class="op">=</span> <span class="ty">List</span><span class="op">.</span><span class="fn">of</span><span class="op">(</span><span class="nu">5</span><span class="op">,</span><span class="nu">3</span><span class="op">,</span><span class="nu">8</span><span class="op">,</span><span class="nu">1</span><span class="op">,</span><span class="nu">9</span><span class="op">,</span><span class="nu">2</span><span class="op">,</span><span class="nu">7</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// Lambda: (parameter) -> expression</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">List</span><span class="op">&lt;</span><span class="ty">Integer</span><span class="op">&gt;</span> result <span class="op">=</span> numbers<span class="op">.</span><span class="fn">stream</span><span class="op">()</span>      <span class="cm">// create stream</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">filter</span><span class="op">(</span>n <span class="op">-></span> n <span class="op">%</span> <span class="nu">2</span> <span class="op">==</span> <span class="nu">0</span><span class="op">)</span>                <span class="cm">// keep evens: 8,2</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">map</span><span class="op">(</span>n <span class="op">-></span> n <span class="op">*</span> <span class="nu">10</span><span class="op">)</span>                      <span class="cm">// multiply each: 80,20</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">sorted</span><span class="op">()</span>                              <span class="cm">// sort: 20,80</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">collect</span><span class="op">(</span><span class="ty">Collectors</span><span class="op">.</span><span class="fn">toList</span><span class="op">());</span>        <span class="cm">// back to List</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// Sum all numbers</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">int</span> sum <span class="op">=</span> numbers<span class="op">.</span><span class="fn">stream</span><span class="op">()</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">mapToInt</span><span class="op">(</span><span class="ty">Integer</span><span class="op">::</span>intValue<span class="op">)</span>         <span class="cm">// method reference shortcut</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">sum</span><span class="op">();</span>                               <span class="cm">// 35</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// Group people by city</span></div></div>
+<div class="line"><div class="line-code"><span class="ty">Map</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">,</span> <span class="ty">Long</span><span class="op">&gt;</span> countByCity <span class="op">=</span> people<span class="op">.</span><span class="fn">stream</span><span class="op">()</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">.</span><span class="fn">collect</span><span class="op">(</span><span class="ty">Collectors</span><span class="op">.</span><span class="fn">groupingBy</span><span class="op">(</span><span class="ty">Person</span><span class="op">::</span>getCity<span class="op">,</span> <span class="ty">Collectors</span><span class="op">.</span><span class="fn">counting</span><span class="op">()));</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L7</div>
+              <div class="ann-text"><strong>.stream()</strong> — Converts the List into a Stream (a pipeline). Streams
+                are lazy — no processing happens until a terminal operation (like collect, sum, forEach) is called.
+              </div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L8</div>
+              <div class="ann-text"><strong>filter(n -> n % 2 == 0)</strong> — Lambda expression: <code>n</code> is the
+                parameter (each element), <code>-></code> separates it from the body, <code>n % 2 == 0</code> is the
+                condition. Returns true to keep, false to discard.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L9</div>
+              <div class="ann-text"><strong>map(n -> n * 10)</strong> — Transforms each element. Input and output types
+                can differ. This creates a NEW stream; the original list is never modified. Streams are immutable.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L14</div>
+              <div class="ann-text"><strong>Integer::intValue</strong> — Method reference. Equivalent to
+                <code>n -> n.intValue()</code>. The <code>::</code> syntax is shorthand for calling an existing method
+                as a lambda. Very clean.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider"><span>Track 2 — Data Structures &amp; Algorithms</span></div>
+
+    <!-- ════════════════════════════════════════════════════
+     TRACK 2 — DSA
+════════════════════════════════════════════════════ -->
+    <div class="section" id="dsa">
+      <div class="section-header">
+        <div class="track-icon track-dsa">🔷</div>
+        <div>
+          <div class="section-title" style="color:var(--dsa)">Track 2 — Data Structures &amp; Algorithms</div>
+          <div class="section-sub">Arrays · LinkedLists · Stacks · Queues · Trees · Sorting · Big O</div>
+        </div>
+      </div>
+
+      <!-- DSA 2.1 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">2.1</div>
+            <div class="lesson-title">Big O Notation — Measuring Performance</div>
+            <div class="lesson-badge badge-concept">Concept</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Big O describes how runtime or memory grows as input size n increases. You MUST know
+            this to evaluate any algorithm.</p>
+          <div class="code-wrap">
+            <div class="code-label">BigO.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="cm">// O(1) — Constant: doesn't matter how big n is</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">int</span> first <span class="op">=</span> arr<span class="op">[</span><span class="nu">0</span><span class="op">];</span>  <span class="cm">// always 1 operation</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// O(n) — Linear: one pass through array</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> x <span class="op">:</span> arr<span class="op">)</span> <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span>x<span class="op">);</span>  <span class="cm">// n operations</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// O(n²) — Quadratic: nested loops (BAD for large n)</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="nu">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> j <span class="op">=</span> <span class="nu">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> j<span class="op">++)</span>          <span class="cm">// n*n operations</span></div></div>
+<div class="line"><div class="line-code">        <span class="cm">/* ... */</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// O(log n) — Logarithmic: halves search space each step</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">int</span> <span class="fn">binarySearch</span><span class="op">(</span><span class="kw">int</span><span class="op">[]</span> arr<span class="op">,</span> <span class="kw">int</span> target<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">int</span> lo <span class="op">=</span> <span class="nu">0</span><span class="op">,</span> hi <span class="op">=</span> arr<span class="op">.</span>length <span class="op">-</span> <span class="nu">1</span><span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">while</span> <span class="op">(</span>lo <span class="op">&lt;=</span> hi<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">int</span> mid <span class="op">=</span> lo <span class="op">+</span> <span class="op">(</span>hi <span class="op">-</span> lo<span class="op">) /</span> <span class="nu">2</span><span class="op">;</span>   <span class="cm">// avoids integer overflow</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">if</span>      <span class="op">(</span>arr<span class="op">[</span>mid<span class="op">] ==</span> target<span class="op">)</span> <span class="kw">return</span> mid<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">else if</span> <span class="op">(</span>arr<span class="op">[</span>mid<span class="op">] &lt;</span>  target<span class="op">)</span> lo <span class="op">=</span> mid <span class="op">+</span> <span class="nu">1</span><span class="op">;</span>  <span class="cm">// go right</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">else</span>                          hi <span class="op">=</span> mid <span class="op">-</span> <span class="nu">1</span><span class="op">;</span>  <span class="cm">// go left</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">return</span> <span class="op">-</span><span class="nu">1</span><span class="op">;</span>  <span class="cm">// not found</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L15</div>
+              <div class="ann-text"><strong>lo + (hi - lo) / 2</strong> — Safer than <code>(lo + hi) / 2</code>. If lo
+                and hi are both large, <code>lo + hi</code> can overflow a 32-bit int. Subtracting first keeps the
+                number small.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L17-18</div>
+              <div class="ann-text"><strong>Binary search logic</strong> — If mid value is less than target, target must
+                be in the RIGHT half, so move lo up. If greater, move hi down. Each iteration halves the remaining
+                search space — that's why it's O(log n).</div>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="tip-icon">📊</div>
+            <div>Best to worst: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ). Aim for O(n log n)
+              or better for large inputs.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DSA 2.2 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">2.2</div>
+            <div class="lesson-title">LinkedList — Build One From Scratch</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">A LinkedList is a chain of nodes. Each node holds data + a pointer to the next. Great
+            for O(1) insert/delete at head, but O(n) random access.</p>
+          <div class="code-wrap">
+            <div class="code-label">LinkedList.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">class</span> <span class="ty">Node</span><span class="op">&lt;</span><span class="ty">T</span><span class="op">&gt; {</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">T</span> data<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">Node</span><span class="op">&lt;</span><span class="ty">T</span><span class="op">&gt;</span> next<span class="op">;</span>   <span class="cm">// pointer to next node (null = end)</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">Node</span><span class="op">(</span><span class="ty">T</span> data<span class="op">) {</span> <span class="kw">this</span><span class="op">.</span>data <span class="op">=</span> data<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="kw">class</span> <span class="ty">MyLinkedList</span><span class="op">&lt;</span><span class="ty">T</span><span class="op">&gt; {</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">Node</span><span class="op">&lt;</span><span class="ty">T</span><span class="op">&gt;</span> head<span class="op">;</span>  <span class="cm">// reference to the first node</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">int</span> size <span class="op">=</span> <span class="nu">0</span><span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// O(1) — prepend to front</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">void</span> <span class="fn">addFirst</span><span class="op">(</span><span class="ty">T</span> val<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">Node</span><span class="op">&lt;</span><span class="ty">T</span><span class="op">&gt;</span> node <span class="op">=</span> <span class="kw">new</span> <span class="ty">Node</span><span class="op">&lt;&gt;(</span>val<span class="op">);</span>  <span class="cm">// create new node</span></div></div>
+<div class="line"><div class="line-code">        node<span class="op">.</span>next <span class="op">=</span> head<span class="op">;</span>               <span class="cm">// point new node to old head</span></div></div>
+<div class="line"><div class="line-code">        head <span class="op">=</span> node<span class="op">;</span>                    <span class="cm">// new node IS the head now</span></div></div>
+<div class="line"><div class="line-code">        size<span class="op">++;</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// O(n) — print all nodes</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">void</span> <span class="fn">print</span><span class="op">() {</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">Node</span><span class="op">&lt;</span><span class="ty">T</span><span class="op">&gt;</span> curr <span class="op">=</span> head<span class="op">;</span>            <span class="cm">// start at head</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">while</span> <span class="op">(</span>curr <span class="op">!=</span> <span class="kw">null</span><span class="op">) {</span>          <span class="cm">// stop when no more nodes</span></div></div>
+<div class="line"><div class="line-code">            <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">print</span><span class="op">(</span>curr<span class="op">.</span>data <span class="op">+</span> <span class="st">" -> "</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code">            curr <span class="op">=</span> curr<span class="op">.</span>next<span class="op">;</span>           <span class="cm">// advance to next node</span></div></div>
+<div class="line"><div class="line-code">        <span class="op">}</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">System</span><span class="op">.</span>out<span class="op">.</span><span class="fn">println</span><span class="op">(</span><span class="st">"null"</span><span class="op">);</span>     <span class="cm">// shows end of list</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L1</div>
+              <div class="ann-text"><strong>class Node&lt;T&gt;</strong> — <code>T</code> is a generic type parameter.
+                It's a placeholder. When you create <code>Node&lt;String&gt;</code>, T becomes String everywhere. Allows
+                the same class to hold any type.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L13-14</div>
+              <div class="ann-text"><strong>node.next = head; head = node;</strong> — Key addFirst logic. Step 1: make
+                new node point to current head. Step 2: update head to be the new node. Order matters! Reversing these
+                two lines would lose the entire list.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L22</div>
+              <div class="ann-text"><strong>curr = curr.next</strong> — "Walking" the list. We move the pointer forward
+                by following the next reference. When curr becomes null (end of list), the while loop stops.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DSA 2.3 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">2.3</div>
+            <div class="lesson-title">Recursion &amp; Merge Sort</div>
+            <div class="lesson-badge badge-pattern">Pattern</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Recursion is a function calling itself with a smaller input. Merge sort is O(n log n) —
+            the fastest comparison-based sort theoretically possible.</p>
+          <div class="code-wrap">
+            <div class="code-label">MergeSort.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">static void</span> <span class="fn">mergeSort</span><span class="op">(</span><span class="kw">int</span><span class="op">[]</span> arr<span class="op">,</span> <span class="kw">int</span> lo<span class="op">,</span> <span class="kw">int</span> hi<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">if</span> <span class="op">(</span>lo <span class="op">>=</span> hi<span class="op">)</span> <span class="kw">return</span><span class="op">;</span>  <span class="cm">// BASE CASE: 0 or 1 elements = sorted</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="kw">int</span> mid <span class="op">=</span> <span class="op">(</span>lo <span class="op">+</span> hi<span class="op">) /</span> <span class="nu">2</span><span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="fn">mergeSort</span><span class="op">(</span>arr<span class="op">,</span> lo<span class="op">,</span>      mid<span class="op">);</span>  <span class="cm">// sort left half</span></div></div>
+<div class="line"><div class="line-code">    <span class="fn">mergeSort</span><span class="op">(</span>arr<span class="op">,</span> mid <span class="op">+</span> <span class="nu">1</span><span class="op">,</span> hi<span class="op">);</span>   <span class="cm">// sort right half</span></div></div>
+<div class="line"><div class="line-code">    <span class="fn">merge</span><span class="op">(</span>arr<span class="op">,</span> lo<span class="op">,</span> mid<span class="op">,</span> hi<span class="op">);</span>        <span class="cm">// merge both sorted halves</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="kw">static void</span> <span class="fn">merge</span><span class="op">(</span><span class="kw">int</span><span class="op">[]</span> arr<span class="op">,</span> <span class="kw">int</span> lo<span class="op">,</span> <span class="kw">int</span> mid<span class="op">,</span> <span class="kw">int</span> hi<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">int</span><span class="op">[]</span> temp <span class="op">=</span> <span class="kw">new</span> <span class="kw">int</span><span class="op">[</span>hi <span class="op">-</span> lo <span class="op">+</span> <span class="nu">1</span><span class="op">];</span>  <span class="cm">// scratch space</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">int</span> i <span class="op">=</span> lo<span class="op">,</span> j <span class="op">=</span> mid <span class="op">+</span> <span class="nu">1</span><span class="op">,</span> k <span class="op">=</span> <span class="nu">0</span><span class="op">;</span>  <span class="cm">// i=left ptr, j=right ptr, k=temp ptr</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">while</span> <span class="op">(</span>i <span class="op">&lt;=</span> mid <span class="op">&&</span> j <span class="op">&lt;=</span> hi<span class="op">)</span></div></div>
+<div class="line"><div class="line-code">        temp<span class="op">[</span>k<span class="op">++] =</span> <span class="op">(</span>arr<span class="op">[</span>i<span class="op">] &lt;=</span> arr<span class="op">[</span>j<span class="op">])</span> <span class="op">?</span> arr<span class="op">[</span>i<span class="op">++] :</span> arr<span class="op">[</span>j<span class="op">++];</span>  <span class="cm">// pick smaller</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">while</span> <span class="op">(</span>i <span class="op">&lt;=</span> mid<span class="op">)</span> temp<span class="op">[</span>k<span class="op">++] =</span> arr<span class="op">[</span>i<span class="op">++];</span>  <span class="cm">// copy remaining left</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">while</span> <span class="op">(</span>j <span class="op">&lt;=</span> hi<span class="op">)</span>  temp<span class="op">[</span>k<span class="op">++] =</span> arr<span class="op">[</span>j<span class="op">++];</span>  <span class="cm">// copy remaining right</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">System</span><span class="op">.</span><span class="fn">arraycopy</span><span class="op">(</span>temp<span class="op">,</span> <span class="nu">0</span><span class="op">,</span> arr<span class="op">,</span> lo<span class="op">,</span> temp<span class="op">.</span>length<span class="op">);</span>  <span class="cm">// write back</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L2</div>
+              <div class="ann-text"><strong>Base case: if (lo >= hi) return</strong> — Every recursive function MUST
+                have a base case. Without it, the function calls itself forever → StackOverflowError. Here: a single
+                element is already sorted, nothing to do.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L5-6</div>
+              <div class="ann-text"><strong>Recursive calls</strong> — Divide: keep splitting until sub-arrays are size
+                1. Then conquer: merge pairs back up. This is the "Divide and Conquer" pattern used in many O(n log n)
+                algorithms.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L13</div>
+              <div class="ann-text"><strong>Ternary operator: (condition) ? valueIfTrue : valueIfFalse</strong> —
+                Compact if/else. Pick the smaller element and advance that pointer (<code>i++</code> or <code>j++</code>
+                after picking). The <code>k++</code> advances the temp array index.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider"><span>Track 3 — SQL</span></div>
+
+    <!-- ════════════════════════════════════════════════════
+     TRACK 3 — SQL
+════════════════════════════════════════════════════ -->
+    <div class="section" id="sql">
+      <div class="section-header">
+        <div class="track-icon track-sql">🗄</div>
+        <div>
+          <div class="section-title" style="color:var(--sql)">Track 3 — SQL</div>
+          <div class="section-sub">SELECT · JOINs · Aggregation · Subqueries · Indexes · Transactions</div>
+        </div>
+      </div>
+
+      <!-- SQL 3.1 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">3.1</div>
+            <div class="lesson-title">CREATE TABLE, INSERT, SELECT</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">The fundamental DDL and DML commands. Everything in SQL starts here.</p>
+          <div class="code-wrap">
+            <div class="code-label">basics.sql</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="cm">-- DDL: Data Definition Language (structure)</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">CREATE TABLE</span> employees <span class="op">(</span></div></div>
+<div class="line"><div class="line-code">    id         <span class="ty">INT</span>          <span class="kw">PRIMARY KEY AUTO_INCREMENT</span><span class="op">,</span></div></div>
+<div class="line"><div class="line-code">    first_name <span class="ty">VARCHAR</span><span class="op">(</span><span class="nu">50</span><span class="op">)</span>  <span class="kw">NOT NULL</span><span class="op">,</span></div></div>
+<div class="line"><div class="line-code">    last_name  <span class="ty">VARCHAR</span><span class="op">(</span><span class="nu">50</span><span class="op">)</span>  <span class="kw">NOT NULL</span><span class="op">,</span></div></div>
+<div class="line"><div class="line-code">    salary     <span class="ty">DECIMAL</span><span class="op">(</span><span class="nu">10</span><span class="op">,</span><span class="nu">2</span><span class="op">)</span> <span class="kw">DEFAULT</span> <span class="nu">0.00</span><span class="op">,</span></div></div>
+<div class="line"><div class="line-code">    dept_id    <span class="ty">INT</span><span class="op">,</span></div></div>
+<div class="line"><div class="line-code">    hired_at   <span class="ty">DATE</span></div></div>
+<div class="line"><div class="line-code"><span class="op">);</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">-- DML: Data Manipulation Language (data)</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">INSERT INTO</span> employees <span class="op">(</span>first_name<span class="op">,</span> last_name<span class="op">,</span> salary<span class="op">,</span> dept_id<span class="op">,</span> hired_at<span class="op">)</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">VALUES</span> <span class="op">(</span><span class="st">'Alice'</span><span class="op">,</span> <span class="st">'Smith'</span><span class="op">,</span> <span class="nu">75000.00</span><span class="op">,</span> <span class="nu">1</span><span class="op">,</span> <span class="st">'2022-03-15'</span><span class="op">),</span></div></div>
+<div class="line"><div class="line-code">       <span class="op">(</span><span class="st">'Bob'</span><span class="op">,</span>   <span class="st">'Jones'</span><span class="op">,</span> <span class="nu">82000.00</span><span class="op">,</span> <span class="nu">2</span><span class="op">,</span> <span class="st">'2021-07-01'</span><span class="op">);</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">-- SELECT with filtering and ordering</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">SELECT</span> first_name<span class="op">,</span> last_name<span class="op">,</span> salary</div></div>
+<div class="line"><div class="line-code"><span class="kw">FROM</span>   employees</div></div>
+<div class="line"><div class="line-code"><span class="kw">WHERE</span>  salary <span class="op">></span> <span class="nu">70000</span></div></div>
+<div class="line"><div class="line-code">  <span class="kw">AND</span>  dept_id <span class="op">=</span> <span class="nu">1</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">ORDER BY</span> salary <span class="kw">DESC</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">LIMIT</span> <span class="nu">10</span><span class="op">;</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L3</div>
+              <div class="ann-text"><strong>PRIMARY KEY AUTO_INCREMENT</strong> — <code>PRIMARY KEY</code> = uniquely
+                identifies each row (can't be null or duplicate). <code>AUTO_INCREMENT</code> = MySQL automatically
+                assigns 1, 2, 3... so you never set id manually.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L6</div>
+              <div class="ann-text"><strong>DECIMAL(10, 2)</strong> — Stores decimal numbers exactly. <code>10</code> =
+                total digits, <code>2</code> = digits after decimal point. Use for money! <code>FLOAT/DOUBLE</code> have
+                rounding errors for currency.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L17-22</div>
+              <div class="ann-text"><strong>SELECT clause order</strong> — Always in this order: SELECT → FROM → WHERE →
+                ORDER BY → LIMIT. The database executes them in a different order (FROM → WHERE → SELECT → ORDER →
+                LIMIT), but you write them in this fixed sequence.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L21</div>
+              <div class="ann-text"><strong>ORDER BY salary DESC</strong> — <code>DESC</code> = descending (high to
+                low). <code>ASC</code> = ascending (default). You can sort by multiple columns:
+                <code>ORDER BY dept_id ASC, salary DESC</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SQL 3.2 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">3.2</div>
+            <div class="lesson-title">JOINs — Combining Tables</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">JOINs are the most important SQL concept. They combine data from multiple tables based
+            on a matching column.</p>
+          <div class="code-wrap">
+            <div class="code-label">joins.sql</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="cm">-- Setup: departments table</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">CREATE TABLE</span> departments <span class="op">(</span></div></div>
+<div class="line"><div class="line-code">    id   <span class="ty">INT</span> <span class="kw">PRIMARY KEY</span><span class="op">,</span></div></div>
+<div class="line"><div class="line-code">    name <span class="ty">VARCHAR</span><span class="op">(</span><span class="nu">100</span><span class="op">)</span></div></div>
+<div class="line"><div class="line-code"><span class="op">);</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">-- INNER JOIN: only rows that match in BOTH tables</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">SELECT</span> e.first_name<span class="op">,</span> e.salary<span class="op">,</span> d.name <span class="kw">AS</span> department</div></div>
+<div class="line"><div class="line-code"><span class="kw">FROM</span>       employees   e</div></div>
+<div class="line"><div class="line-code"><span class="kw">INNER JOIN</span> departments d <span class="kw">ON</span> e.dept_id <span class="op">=</span> d.id<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">-- LEFT JOIN: ALL employees, even those without a department</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">SELECT</span> e.first_name<span class="op">,</span> d.name</div></div>
+<div class="line"><div class="line-code"><span class="kw">FROM</span>      employees   e</div></div>
+<div class="line"><div class="line-code"><span class="kw">LEFT JOIN</span> departments d <span class="kw">ON</span> e.dept_id <span class="op">=</span> d.id<span class="op">;</span>  <span class="cm">-- d.name = NULL if no dept</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">-- GROUP BY with HAVING: average salary per department</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">SELECT</span>   d.name<span class="op">,</span> <span class="fn">AVG</span><span class="op">(</span>e.salary<span class="op">)</span> <span class="kw">AS</span> avg_salary<span class="op">,</span> <span class="fn">COUNT</span><span class="op">(*)</span> <span class="kw">AS</span> headcount</div></div>
+<div class="line"><div class="line-code"><span class="kw">FROM</span>       employees   e</div></div>
+<div class="line"><div class="line-code"><span class="kw">INNER JOIN</span> departments d <span class="kw">ON</span> e.dept_id <span class="op">=</span> d.id</div></div>
+<div class="line"><div class="line-code"><span class="kw">GROUP BY</span>   d.name</div></div>
+<div class="line"><div class="line-code"><span class="kw">HAVING</span>     <span class="fn">AVG</span><span class="op">(</span>e.salary<span class="op">) ></span> <span class="nu">60000</span><span class="op">;</span>  <span class="cm">-- filter AFTER grouping (not WHERE!)</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L8-9</div>
+              <div class="ann-text"><strong>e and d aliases</strong> — <code>FROM employees e</code> gives the table the
+                alias <code>e</code>. Then use <code>e.first_name</code> to be explicit about which table a column comes
+                from. Required when multiple tables have columns with the same name.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L10</div>
+              <div class="ann-text"><strong>ON e.dept_id = d.id</strong> — The join condition. Rows are combined when
+                employee's dept_id matches department's id. INNER JOIN only keeps rows where a match exists on both
+                sides.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L14</div>
+              <div class="ann-text"><strong>LEFT JOIN</strong> — Returns ALL rows from the LEFT table (employees) even
+                if no match in the right table (departments). Unmatched right-side columns are NULL. Use RIGHT JOIN for
+                the opposite.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L22</div>
+              <div class="ann-text"><strong>HAVING vs WHERE</strong> — WHERE filters rows BEFORE grouping. HAVING
+                filters groups AFTER GROUP BY. You can't use aggregate functions (AVG, COUNT) in WHERE — that's what
+                HAVING is for.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-divider"><span>Track 4 — Spring Boot</span></div>
+
+    <!-- ════════════════════════════════════════════════════
+     TRACK 4 — SPRING BOOT
+════════════════════════════════════════════════════ -->
+    <div class="section" id="spring">
+      <div class="section-header">
+        <div class="track-icon track-spring">🌱</div>
+        <div>
+          <div class="section-title" style="color:var(--spring)">Track 4 — Spring Boot</div>
+          <div class="section-sub">IoC · REST API · JPA · Security · Testing</div>
+        </div>
+      </div>
+
+      <!-- Spring 4.1 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">4.1</div>
+            <div class="lesson-title">Spring Boot Project Structure &amp; Main Class</div>
+            <div class="lesson-badge badge-concept">Concept</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">Spring Boot eliminates XML configuration. It auto-configures everything based on what's
+            on the classpath. Here's the anatomy of a Spring Boot app.</p>
+          <div class="code-wrap">
+            <div class="code-label">Application.java (entry point)</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">package</span> com.example.app<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="kw">import</span> org.springframework.boot.SpringApplication<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">import</span> org.springframework.boot.autoconfigure.SpringBootApplication<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="an">@SpringBootApplication</span>  <span class="cm">// = @Configuration + @EnableAutoConfiguration + @ComponentScan</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">public class</span> <span class="ty">Application</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public static void</span> <span class="fn">main</span><span class="op">(</span><span class="ty">String</span><span class="op">[]</span> args<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">SpringApplication</span><span class="op">.</span><span class="fn">run</span><span class="op">(</span><span class="ty">Application</span><span class="op">.</span><span class="kw">class</span><span class="op">,</span> args<span class="op">);</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L6</div>
+              <div class="ann-text"><strong>@SpringBootApplication</strong> — This one annotation does three things:
+                marks the class as configuration, enables auto-configuration (detects libraries and configures them),
+                and scans the current package and sub-packages for Spring components.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L9</div>
+              <div class="ann-text"><strong>SpringApplication.run(Application.class, args)</strong> — Starts the
+                embedded Tomcat web server, loads the Spring context (all beans), and begins listening for HTTP
+                requests. Your app is running after this one line.</div>
+            </div>
+          </div>
+          <div class="tip warn">
+            <div class="tip-icon">📁</div>
+            <div>Typical folder structure: <code>controller/</code> (HTTP), <code>service/</code> (business logic),
+              <code>repository/</code> (database), <code>model/</code> or <code>entity/</code> (data classes). Always
+              keep layers separate — this is the layered architecture.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spring 4.2 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">4.2</div>
+            <div class="lesson-title">REST Controller — Full CRUD API</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">A REST Controller maps HTTP methods (GET, POST, PUT, DELETE) to Java methods. Spring
+            handles all the JSON serialization automatically.</p>
+          <div class="code-wrap">
+            <div class="code-label">ProductController.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="an">@RestController</span>                  <span class="cm">// marks this class as REST controller (returns JSON by default)</span></div></div>
+<div class="line"><div class="line-code"><span class="an">@RequestMapping</span><span class="op">(</span><span class="st">"/api/products"</span><span class="op">)</span>  <span class="cm">// base URL for all endpoints in this class</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">public class</span> <span class="ty">ProductController</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private final</span> <span class="ty">ProductService</span> service<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Constructor Injection (preferred over @Autowired on field)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="fn">ProductController</span><span class="op">(</span><span class="ty">ProductService</span> service<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">this</span><span class="op">.</span>service <span class="op">=</span> service<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// GET /api/products — list all</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@GetMapping</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">List</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">&gt;</span> <span class="fn">getAll</span><span class="op">() {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> service<span class="op">.</span><span class="fn">findAll</span><span class="op">();</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// GET /api/products/42 — get by ID</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@GetMapping</span><span class="op">(</span><span class="st">"/{id}"</span><span class="op">)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">ResponseEntity</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">&gt;</span> <span class="fn">getById</span><span class="op">(</span><span class="an">@PathVariable</span> <span class="ty">Long</span> id<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> service<span class="op">.</span><span class="fn">findById</span><span class="op">(</span>id<span class="op">)</span></div></div>
+<div class="line"><div class="line-code">            <span class="op">.</span><span class="fn">map</span><span class="op">(</span><span class="ty">ResponseEntity</span><span class="op">::</span>ok<span class="op">)</span>              <span class="cm">// found → 200 OK with body</span></div></div>
+<div class="line"><div class="line-code">            <span class="op">.</span><span class="fn">orElse</span><span class="op">(</span><span class="ty">ResponseEntity</span><span class="op">.</span><span class="fn">notFound</span><span class="op">().</span><span class="fn">build</span><span class="op">());</span>  <span class="cm">// not found → 404</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// POST /api/products — create new</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@PostMapping</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">ResponseEntity</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">&gt;</span> <span class="fn">create</span><span class="op">(</span><span class="an">@RequestBody</span> <span class="ty">Product</span> product<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="ty">Product</span> saved <span class="op">=</span> service<span class="op">.</span><span class="fn">save</span><span class="op">(</span>product<span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> <span class="ty">ResponseEntity</span><span class="op">.</span><span class="fn">status</span><span class="op">(</span><span class="nu">201</span><span class="op">).</span><span class="fn">body</span><span class="op">(</span>saved<span class="op">);</span>  <span class="cm">// 201 Created</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// DELETE /api/products/42</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@DeleteMapping</span><span class="op">(</span><span class="st">"/{id}"</span><span class="op">)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">ResponseEntity</span><span class="op">&lt;</span><span class="ty">Void</span><span class="op">&gt;</span> <span class="fn">delete</span><span class="op">(</span><span class="an">@PathVariable</span> <span class="ty">Long</span> id<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        service<span class="op">.</span><span class="fn">deleteById</span><span class="op">(</span>id<span class="op">);</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> <span class="ty">ResponseEntity</span><span class="op">.</span><span class="fn">noContent</span><span class="op">().</span><span class="fn">build</span><span class="op">();</span>  <span class="cm">// 204 No Content</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">L1</div>
+              <div class="ann-text"><strong>@RestController</strong> — Combines @Controller + @ResponseBody. Every
+                method return value is automatically serialized to JSON. Without this, methods would return a view name
+                (like in MVC), not JSON data.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L8-10</div>
+              <div class="ann-text"><strong>Constructor Injection</strong> — Spring sees that ProductController needs a
+                ProductService, finds the @Service bean, and injects it. This is Dependency Injection (DI) — you don't
+                create the service yourself, Spring gives it to you.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L19</div>
+              <div class="ann-text"><strong>@PathVariable Long id</strong> — Extracts <code>42</code> from the URL
+                <code>/api/products/42</code> and maps it to the method parameter. Spring automatically converts the
+                String "42" to a Long.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L21-23</div>
+              <div class="ann-text"><strong>ResponseEntity with Optional</strong> — service.findById() returns
+                Optional&lt;Product&gt;. If present, .map() returns 200 OK with the product. If empty, .orElse() returns
+                404 Not Found. This is elegant null handling using Optional.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">L28</div>
+              <div class="ann-text"><strong>@RequestBody</strong> — Spring automatically deserializes the incoming JSON
+                body into a Product Java object. Requires Jackson library (included in spring-boot-starter-web).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spring 4.3 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">4.3</div>
+            <div class="lesson-title">JPA Entity &amp; Repository (Database Layer)</div>
+            <div class="lesson-badge badge-code">Code</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">JPA (Java Persistence API) maps Java objects to database tables. Spring Data JPA gives
+            you a full database layer with almost zero code.</p>
+          <div class="code-wrap">
+            <div class="code-label">Product.java (Entity)</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="an">@Entity</span>                       <span class="cm">// This class maps to a DB table</span></div></div>
+<div class="line"><div class="line-code"><span class="an">@Table</span><span class="op">(</span>name <span class="op">=</span> <span class="st">"products"</span><span class="op">)</span>      <span class="cm">// table name (default = class name lowercase)</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">public class</span> <span class="ty">Product</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="an">@Id</span>                         <span class="cm">// primary key</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@GeneratedValue</span><span class="op">(</span>strategy <span class="op">=</span> <span class="ty">GenerationType</span><span class="op">.</span>IDENTITY<span class="op">)</span>  <span class="cm">// DB auto-increment</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private</span> <span class="ty">Long</span> id<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="an">@Column</span><span class="op">(</span>nullable <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> length <span class="op">=</span> <span class="nu">100</span><span class="op">)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private</span> <span class="ty">String</span> name<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private</span> <span class="ty">BigDecimal</span> price<span class="op">;</span>  <span class="cm">// column name defaults to "price"</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Getters and Setters (or use Lombok @Data)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">Long</span>       <span class="fn">getId</span><span class="op">()</span>    <span class="op">{</span> <span class="kw">return</span> id<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">String</span>     <span class="fn">getName</span><span class="op">()</span>  <span class="op">{</span> <span class="kw">return</span> name<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">void</span>       <span class="fn">setName</span><span class="op">(</span><span class="ty">String</span> name<span class="op">) {</span> <span class="kw">this</span><span class="op">.</span>name <span class="op">=</span> name<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">BigDecimal</span> <span class="fn">getPrice</span><span class="op">()</span> <span class="op">{</span> <span class="kw">return</span> price<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="kw">void</span>       <span class="fn">setPrice</span><span class="op">(</span><span class="ty">BigDecimal</span> price<span class="op">) {</span> <span class="kw">this</span><span class="op">.</span>price <span class="op">=</span> price<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="code-wrap" style="margin-top:1rem">
+            <div class="code-label">ProductRepository.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="kw">import</span> org.springframework.data.jpa.repository.JpaRepository<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">import</span> org.springframework.data.jpa.repository.Query<span class="op">;</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code"><span class="cm">// JpaRepository&lt;EntityType, IDType&gt; — Spring generates the SQL automatically!</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">public interface</span> <span class="ty">ProductRepository</span> <span class="kw">extends</span> <span class="ty">JpaRepository</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">,</span> <span class="ty">Long</span><span class="op">&gt; {</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Spring derives SQL from method name: SELECT * FROM products WHERE name = ?</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">List</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">&gt;</span> <span class="fn">findByName</span><span class="op">(</span><span class="ty">String</span> name<span class="op">);</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// SELECT * FROM products WHERE price &lt; ? ORDER BY price DESC</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">List</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">&gt;</span> <span class="fn">findByPriceLessThanOrderByPriceDesc</span><span class="op">(</span><span class="ty">BigDecimal</span> maxPrice<span class="op">);</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="cm">// Custom JPQL query (object-oriented SQL)</span></div></div>
+<div class="line"><div class="line-code">    <span class="an">@Query</span><span class="op">(</span><span class="st">"SELECT p FROM Product p WHERE p.price BETWEEN :min AND :max"</span><span class="op">)</span></div></div>
+<div class="line"><div class="line-code">    <span class="ty">List</span><span class="op">&lt;</span><span class="ty">Product</span><span class="op">&gt;</span> <span class="fn">findInPriceRange</span><span class="op">(</span><span class="an">@Param</span><span class="op">(</span><span class="st">"min"</span><span class="op">)</span> <span class="ty">BigDecimal</span> min<span class="op">,</span></div></div>
+<div class="line"><div class="line-code">                                    <span class="an">@Param</span><span class="op">(</span><span class="st">"max"</span><span class="op">)</span> <span class="ty">BigDecimal</span> max<span class="op">);</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">E-L6</div>
+              <div class="ann-text"><strong>@GeneratedValue(strategy = GenerationType.IDENTITY)</strong> — Tells the DB
+                to auto-increment the ID. IDENTITY uses the DB's own auto-increment. SEQUENCE uses a DB sequence object
+                (PostgreSQL-style). AUTO lets JPA decide.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">R-L5</div>
+              <div class="ann-text"><strong>extends JpaRepository&lt;Product, Long&gt;</strong> — Just by extending this
+                interface, you get findAll(), findById(), save(), deleteById(), count(), existsById() — all free, no SQL
+                written. Spring Data generates implementations at runtime.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">R-L8</div>
+              <div class="ann-text"><strong>findByName(String name)</strong> — Spring parses the method name and
+                generates the SQL automatically. Keywords: findBy, findAllBy, countBy, deleteBy, existsBy. Conditions:
+                And, Or, Between, LessThan, Like, In, OrderBy, Asc, Desc.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">R-L13</div>
+              <div class="ann-text"><strong>@Query JPQL</strong> — For complex queries, write JPQL (like SQL but uses
+                class names and field names, not table/column names). <code>:min</code> are named parameters bound to
+                method parameters via @Param.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spring 4.4 -->
+      <div class="lesson">
+        <div class="lesson-header" onclick="toggle(this)">
+          <div class="lesson-left">
+            <div class="lesson-num">4.4</div>
+            <div class="lesson-title">Service Layer &amp; Exception Handling</div>
+            <div class="lesson-badge badge-pattern">Pattern</div>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="lesson-body">
+          <p class="lesson-desc">The service layer holds business logic. A global exception handler catches errors and
+            returns clean JSON responses.</p>
+          <div class="code-wrap">
+            <div class="code-label">ProductService.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="an">@Service</span>  <span class="cm">// registers this class as a Spring-managed bean</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">public class</span> <span class="ty">ProductService</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">private final</span> <span class="ty">ProductRepository</span> repo<span class="op">;</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="fn">ProductService</span><span class="op">(</span><span class="ty">ProductRepository</span> repo<span class="op">) {</span> <span class="kw">this</span><span class="op">.</span>repo <span class="op">=</span> repo<span class="op">; }</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">Product</span> <span class="fn">findByIdOrThrow</span><span class="op">(</span><span class="ty">Long</span> id<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> repo<span class="op">.</span><span class="fn">findById</span><span class="op">(</span>id<span class="op">)</span></div></div>
+<div class="line"><div class="line-code">            <span class="op">.</span><span class="fn">orElseThrow</span><span class="op">(() -></span> <span class="kw">new</span> <span class="ty">ResourceNotFoundException</span><span class="op">(</span><span class="st">"Product not found: "</span> <span class="op">+</span> id<span class="op">));</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="code-wrap" style="margin-top:1rem">
+            <div class="code-label">GlobalExceptionHandler.java</div>
+            <pre>
+<div class="line"><div class="line-code"><span class="an">@RestControllerAdvice</span>  <span class="cm">// intercepts exceptions from ALL controllers</span></div></div>
+<div class="line"><div class="line-code"><span class="kw">public class</span> <span class="ty">GlobalExceptionHandler</span> <span class="op">{</span></div></div>
+<div class="line"><div class="line-code"></div></div>
+<div class="line"><div class="line-code">    <span class="an">@ExceptionHandler</span><span class="op">(</span><span class="ty">ResourceNotFoundException</span><span class="op">.</span><span class="kw">class</span><span class="op">)</span></div></div>
+<div class="line"><div class="line-code">    <span class="kw">public</span> <span class="ty">ResponseEntity</span><span class="op">&lt;</span><span class="ty">ErrorResponse</span><span class="op">&gt;</span> <span class="fn">handleNotFound</span><span class="op">(</span><span class="ty">ResourceNotFoundException</span> ex<span class="op">) {</span></div></div>
+<div class="line"><div class="line-code">        <span class="kw">return</span> <span class="ty">ResponseEntity</span></div></div>
+<div class="line"><div class="line-code">            <span class="op">.</span><span class="fn">status</span><span class="op">(</span><span class="ty">HttpStatus</span><span class="op">.</span>NOT_FOUND<span class="op">)</span>                   <span class="cm">// HTTP 404</span></div></div>
+<div class="line"><div class="line-code">            <span class="op">.</span><span class="fn">body</span><span class="op">(</span><span class="kw">new</span> <span class="ty">ErrorResponse</span><span class="op">(</span><span class="nu">404</span><span class="op">,</span> ex<span class="op">.</span><span class="fn">getMessage</span><span class="op">()));</span>  <span class="cm">// JSON body</span></div></div>
+<div class="line"><div class="line-code">    <span class="op">}</span></div></div>
+<div class="line"><div class="line-code"><span class="op">}</span></div></div>
+</pre>
+          </div>
+          <div class="annotations">
+            <div class="ann-row">
+              <div class="ann-num">S-L8</div>
+              <div class="ann-text"><strong>orElseThrow(() -> new ...)</strong> — If the Optional is empty (product not
+                found), throw a custom exception. The lambda <code>() -> new ResourceNotFoundException(...)</code> is
+                the supplier — it creates the exception only when needed.</div>
+            </div>
+            <div class="ann-row">
+              <div class="ann-num">H-L1</div>
+              <div class="ann-text"><strong>@RestControllerAdvice</strong> — A global "catch block" for your entire
+                application. When any controller throws ResourceNotFoundException, this handler catches it and converts
+                it to a proper HTTP 404 JSON response instead of a 500 server error.</div>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="tip-icon">🎯</div>
+            <div><strong>Spring Boot learning order:</strong> (1) Create project at start.spring.io, (2) Build a simple
+              GET endpoint, (3) Add JPA + H2 in-memory DB, (4) Build full CRUD, (5) Add validation (@Valid, @NotBlank),
+              (6) Add security (Spring Security + JWT), (7) Write tests.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar">
+      <div class="prog-dot" id="d0"></div>
+      <div class="prog-dot" id="d1"></div>
+      <div class="prog-dot" id="d2"></div>
+      <div class="prog-dot" id="d3"></div>
+      <div class="prog-dot" id="d4"></div>
+      <div class="prog-dot" id="d5"></div>
+      <div class="prog-dot" id="d6"></div>
+      <div class="prog-dot" id="d7"></div>
+      <div class="prog-dot" id="d8"></div>
+      <div class="prog-dot" id="d9"></div>
+      <div class="prog-dot" id="d10"></div>
+    </div>
+
+  </div><!-- end .content -->
+
+  <footer>
+    Built from roadmap.sh · Java · Spring Boot · DSA · SQL · Study in order: Java Core → DSA → SQL → Spring Boot
+  </footer>
+
+  <script>
+    function toggle(header) {
+      const lesson = header.closest('.lesson');
+      lesson.classList.toggle('open');
+
+      // progress tracking
+      const allLessons = document.querySelectorAll('.lesson');
+      const opened = document.querySelectorAll('.lesson.open').length;
+      const total = allLessons.length;
+      const dots = document.querySelectorAll('.prog-dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('done', i < Math.round((opened / total) * dots.length));
+      });
+    }
+
+    // Open first lesson on load
+    window.addEventListener('load', () => {
+      document.querySelector('.lesson .lesson-header').click();
+    });
+  </script>
+</body>
+
+</html>
